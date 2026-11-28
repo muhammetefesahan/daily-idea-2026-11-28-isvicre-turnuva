@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İsviçre Turnuvası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>♟️ İsviçre Turnuvası</h1>
+    <p>Herkesin herkesle oynamasına vakit yoksa: her turda puanı yakın olanları eşleştireyim, kimse aynı rakiple iki kez karşılaşmasın. Birkaç turda en iyiler öne çıkar.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Oyuncular</h2>
+        <div class="tablo-kap"><table class="oyuncular"><thead><tr><th>#</th><th>Ad</th><th>Reyting</th><th></th></tr></thead><tbody id="oyuncular"></tbody></table></div>
+        <div class="dugmeler">
+          <button type="button" id="oyuncuEkle" class="ikinci">+ Oyuncu</button>
+          <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+          <button type="button" id="temizle" class="ikinci">Turları sil</button>
+        </div>
+        <p class="not" id="oyuncuNot"></p>
+      </div>
+      <div class="kart">
+        <h2>Nasıl eşleştiriyorum?</h2>
+        <ul class="kurallar">
+          <li>Oyuncuları puana, eşitse reytinge göre sıralarım. Aynı puandakilerin üst yarısı alt yarısıyla oynar (1. tur: 1–6, 2–7, 3–8…).</li>
+          <li>Kimse aynı rakiple iki kez oynamaz. Gerekirse bir oyuncu bir alt puan grubuna kayar.</li>
+          <li>Tek sayıdaysa daha önce bay almamış en alttaki oyuncu bay geçer ve 1 puan alır.</li>
+          <li>Renk: daha çok siyahla oynamış olan beyaz alır. İkisi de aynı renge 2 fazla düşmüşse onları eşleştirmem.</li>
+          <li>Eşitlikte sırasıyla Buchholz (rakiplerin puan toplamı), Sonneborn-Berger (yendiğin rakiplerin puanı + berabere kaldıklarının yarısı) ve galibiyet sayısına bakarım.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart" id="turKart">
+        <h2 id="turBaslik">Bu tur</h2>
+        <div id="masalar"></div>
+        <div class="dugmeler">
+          <button type="button" id="eslestir">Sonraki turu eşleştir</button>
+          <button type="button" id="geriAl" class="ikinci">Son turu geri al</button>
+        </div>
+      </div>
+      <div class="kart">
+        <h2>Sıralama</h2>
+        <div class="tablo-kap"><table class="siralama" id="siralama"></table></div>
+        <p class="not">BH: Buchholz · BH−1: en zayıf rakip atılmış Buchholz · SB: Sonneborn-Berger · G: galibiyet · Renk: beyaz − siyah sayısı.</p>
+      </div>
+      <div class="kart">
+        <h2>Geçmiş turlar</h2>
+        <div id="gecmis"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
